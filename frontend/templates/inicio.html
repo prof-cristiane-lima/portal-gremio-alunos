@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block titulo %}Enviar mensagem{% endblock %}
+{% block conteudo %}
+<section class="intro">
+  <h1>O que podemos melhorar?</h1>
+  <p>Envie uma sugestão ou reclamação ao Grêmio da escola.</p>
+</section>
+<section class="cartao formulario">
+  <h2>Enviar mensagem</h2>
+  <form method="post">
+    {% csrf_token %}
+    {{ form.non_field_errors }}
+    <div><label for="{{ form.tipo.id_for_label }}">{{ form.tipo.label }}</label>{{ form.tipo }}{{ form.tipo.errors }}</div>
+    <div>
+      <label for="turma">Turma obrigatória</label>
+      <input id="turma" type="text" value="{{ user.turma.nome }}" readonly aria-describedby="turma-ajuda">
+      <small id="turma-ajuda">A turma vem da lista da escola e acompanha seu envio. Procure a escola se ela estiver incorreta.</small>
+    </div>
+    <div>
+      <label for="{{ form.texto.id_for_label }}">{{ form.texto.label }}</label>
+      {{ form.texto }}{{ form.texto.errors }}
+      <small>Até 1.200 caracteres. Evite nomes, contatos ou dados pessoais de outras pessoas.</small>
+    </div>
+    <div class="identificacao">
+      <label class="marcar"><input type="checkbox" id="identificar" name="identificar" value="1" {% if request.POST.identificar == "1" %}checked{% endif %}> Quero colocar meu nome</label>
+      <div id="campo-nome"><label for="{{ form.nome.id_for_label }}">{{ form.nome.label }}</label>{{ form.nome }}{{ form.nome.errors }}</div>
+      <small>Por padrão, seu nome e e-mail ficam ocultos do Grêmio. O sistema mantém o vínculo com a conta para você acompanhar a resposta. A turma e o texto podem dar pistas sobre quem escreveu.</small>
+    </div>
+    <p class="convivencia">Escreva com respeito. Ofensas a colegas ou funcionários poderão ser avaliadas pela direção e levar a medidas previstas no regimento escolar.</p>
+    <button>Enviar e gerar protocolo</button>
+  </form>
+</section>
+{% endblock %}

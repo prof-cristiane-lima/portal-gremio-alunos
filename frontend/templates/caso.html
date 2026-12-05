@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block titulo %}{{ caso.numero }}{% endblock %}
+{% block conteudo %}
+<a class="voltar" href="{% if fila %}{% url 'fila' %}{% else %}{% url 'minhas' %}{% endif %}">← {% if fila %}Fila do Grêmio{% else %}Meus protocolos{% endif %}</a>
+<section class="cartao detalhe">
+  <div class="titulo-caso"><h1>{{ caso.numero }}</h1><span class="estado {{ caso.situacao }}">{{ caso.get_situacao_display }}</span></div>
+  <dl class="metadados">
+    <div><dt>Tipo</dt><dd>{{ caso.get_tipo_display }}</dd></div>
+    <div><dt>Enviado em</dt><dd>{{ caso.criado|date:"d/m/Y, H:i" }}</dd></div>
+    <div><dt>Turma</dt><dd>{{ caso.turma }}</dd></div>
+    <div><dt>Identificação</dt><dd>{{ caso.nome|default:"Anônimo para o Grêmio" }}</dd></div>
+  </dl>
+  <h2>Mensagem</h2>
+  <p class="texto-caso">{{ caso.texto }}</p>
+</section>
+<section class="cartao detalhe">
+  <h2>Andamento do protocolo</h2>
+  <ol class="historico">
+    <li><strong>Recebido</strong><time datetime="{{ caso.criado|date:'c' }}">{{ caso.criado|date:"d/m/Y, H:i" }}</time></li>
+    {% for retorno in caso.retornos.all %}
+    <li>
+      <strong>{{ retorno.get_situacao_display }}</strong>
+      <time datetime="{{ retorno.criado|date:'c' }}">{{ retorno.criado|date:"d/m/Y, H:i" }}</time>
+      {% if retorno.texto %}<p class="texto-caso">{{ retorno.texto }}</p>{% endif %}
+    </li>
+    {% endfor %}
+  </ol>
+</section>
+{% if fila %}
+<section class="cartao detalhe">
+  <h2>Responder ao aluno</h2>
+  <form method="post">
+    {% csrf_token %}
+    {{ form.as_div }}
+    <button>Publicar andamento</button>
+  </form>
+</section>
+{% endif %}
+{% endblock %}

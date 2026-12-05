@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% load static %}
+{% block titulo %}Entrar{% endblock %}
+{% block conteudo %}
+<div class="acesso">
+  <section class="apresentacao">
+    <h1>Voz do<br><em>Aluno</em></h1>
+    <p>Envie sugestões e reclamações ao Grêmio e acompanhe o retorno pelo seu protocolo.</p>
+    <img class="megafone" src="{% static 'megafone.png' %}" alt="" width="388" height="414">
+  </section>
+  <section class="cartao login">
+    <h2>Entre no portal</h2>
+    <p>O acesso é reservado aos alunos convidados pelo CETI Profª Júlia Nunes Alves.</p>
+    <form method="post">
+      {% csrf_token %}
+      {{ form.as_div }}
+      <button>Entrar</button>
+    </form>
+    <a class="secundario" href="{% url 'cadastrar' %}">Tenho um código de convite</a>
+    <small>Esqueceu sua senha? Peça um novo código ao responsável na escola.</small>
+  </section>
+</div>
+{% endblock %}

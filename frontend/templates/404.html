@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block titulo %}Página indisponível{% endblock %}
+{% block conteudo %}
+<section class="cartao estreito">
+  <h1>Página indisponível</h1>
+  <p>Confira o endereço ou volte à lista de protocolos.</p>
+  <a class="secundario" href="{% url 'minhas' %}">Ir para meus protocolos</a>
+</section>
+{% endblock %}

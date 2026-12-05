@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block titulo %}Privacidade e convivência{% endblock %}
+{% block conteudo %}
+<article class="cartao aviso">
+  <h1>Privacidade e convivência</h1>
+  <h2>Quem pode ver meus dados?</h2>
+  <p>O e-mail institucional serve para liberar o acesso ao portal. O sistema guarda a turma e liga cada mensagem à conta para que você veja sua resposta. Na fila do Grêmio aparecem a mensagem, a turma, a data e o protocolo. Seu nome só aparece se você escolher incluí-lo. A turma e os detalhes do relato podem indicar quem escreveu.</p>
+  <h2>Como escrever um relato?</h2>
+  <p>Descreva o que aconteceu ou o que poderia melhorar. Evite nomes, contatos e informações pessoais de outras pessoas. Para assuntos urgentes ou que envolvam segurança, procure a direção ou um adulto de confiança.</p>
+  <h2>O que acontece se houver ofensas?</h2>
+  <p>Ofensas ou desrespeito a estudantes e funcionários podem ser encaminhados à direção, que avaliará o caso conforme o regimento da escola. A equipe técnica autorizada tem acesso ao banco de dados, onde fica guardado o vínculo com a conta.</p>
+  {% if contato_privacidade %}<h2>Canal de privacidade</h2><p>Use este canal institucional para dúvidas e pedidos sobre seus dados. {{ contato_privacidade }}</p>{% endif %}
+</article>
+{% endblock %}

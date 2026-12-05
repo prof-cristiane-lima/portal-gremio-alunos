@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block titulo %}{% if fila %}Fila do Grêmio{% else %}Meus protocolos{% endif %}{% endblock %}
+{% block conteudo %}
+<section class="intro">
+  {% if fila %}
+  <h1>Fila do Grêmio</h1>
+  <p>Abra um protocolo para atualizar a situação e responder ao aluno.</p>
+  {% else %}
+  <h1>Meus protocolos</h1>
+  <p>Acompanhe a situação e as respostas do Grêmio às suas mensagens.</p>
+  {% endif %}
+</section>
+{% if fila %}
+<form method="get" class="filtro">
+  <label for="situacao">Situação</label>
+  <select id="situacao" name="situacao">
+    <option value="">Todas</option>
+    {% for valor, rotulo in opcoes %}<option value="{{ valor }}" {% if valor == situacao %}selected{% endif %}>{{ rotulo }}</option>{% endfor %}
+  </select>
+  <button class="secundario">Filtrar</button>
+</form>
+{% endif %}
+{% if pagina.object_list %}
+<ul class="casos">
+  {% for caso in pagina %}
+  <li>
+    <a class="linha-caso" href="{% if fila %}{% url 'tratar' caso.protocolo %}{% else %}{% url 'meu_caso' caso.protocolo %}{% endif %}">
+      <span><strong>{{ caso.numero }}</strong><span>{{ caso.get_tipo_display }} · {{ caso.criado|date:"d/m/Y" }}{% if fila %} · {{ caso.turma }}{% endif %}</span></span>
+      <span class="estado {{ caso.situacao }}">{{ caso.get_situacao_display }}</span>
+    </a>
+  </li>
+  {% endfor %}
+</ul>
+{% else %}
+<p class="cartao">Nenhum protocolo encontrado.</p>
+{% endif %}
+{% if pagina.has_other_pages %}
+<nav class="paginacao" aria-label="Páginas da lista">
+  {% if pagina.has_previous %}<a href="?pagina={{ pagina.previous_page_number }}&amp;situacao={{ situacao|urlencode }}">Anterior</a>{% endif %}
+  <span>Página {{ pagina.number }} de {{ pagina.paginator.num_pages }}</span>
+  {% if pagina.has_next %}<a href="?pagina={{ pagina.next_page_number }}&amp;situacao={{ situacao|urlencode }}">Próxima</a>{% endif %}
+</nav>
+{% endif %}
+{% endblock %}

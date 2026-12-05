@@ -1,0 +1,43 @@
+{% load static %}
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block titulo %}Voz do Aluno{% endblock %} · CETI Profª Júlia Nunes Alves</title>
+  <link rel="icon" href="{% static 'brasao.png' %}" type="image/png">
+  <link rel="stylesheet" href="{% static 'portal.css' %}">
+  <script defer src="{% static 'portal.js' %}"></script>
+</head>
+<body>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+  <header class="topo">
+    <div class="largura cabecalho">
+      <a class="marca" href="{% url 'inicio' %}">
+        <img src="{% static 'brasao.png' %}" alt="" width="49" height="42">
+        <span><strong>Voz do Aluno</strong><small>CETI Profª Júlia Nunes Alves</small></span>
+      </a>
+      {% if user.is_authenticated %}
+      <nav aria-label="Menu principal">
+        <a href="{% url 'inicio' %}">Enviar mensagem</a>
+        <a href="{% url 'minhas' %}">Meus protocolos</a>
+        {% if user.gremio %}<a href="{% url 'fila' %}">Fila do Grêmio</a>{% endif %}
+        <form method="post" action="{% url 'sair' %}">{% csrf_token %}<button class="sair">Sair</button></form>
+      </nav>
+      {% endif %}
+    </div>
+  </header>
+  <main class="largura" id="conteudo">
+    {% if modo_local %}<p class="faixa">Ambiente de desenvolvimento · use dados fictícios.</p>{% endif %}
+    {% if piloto_local %}<p class="faixa">Piloto local · escreva apenas mensagens de teste.</p>{% endif %}
+    {% for mensagem in messages %}<p class="recado" role="status">{{ mensagem }}</p>{% endfor %}
+    {% block conteudo %}{% endblock %}
+  </main>
+  <footer>
+    <div class="largura rodape">
+      <span>1º ano de Desenvolvimento de Sistemas · Teresina, PI</span>
+      <a href="{% url 'privacidade' %}">Privacidade e convivência</a>
+    </div>
+  </footer>
+</body>
+</html>

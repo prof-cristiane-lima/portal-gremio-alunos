@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block titulo %}Acesso restrito{% endblock %}
+{% block conteudo %}
+<section class="cartao estreito">
+  <h1>Acesso restrito</h1>
+  <p>Seu perfil não tem acesso a esta página ou a sessão expirou.</p>
+  <a class="secundario" href="{% url 'minhas' %}">Ir para meus protocolos</a>
+</section>
+{% endblock %}

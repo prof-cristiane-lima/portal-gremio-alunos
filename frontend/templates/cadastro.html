@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block titulo %}Criar senha{% endblock %}
+{% block conteudo %}
+<section class="cartao estreito">
+  <h1>Crie sua senha</h1>
+  <p>Use o código que você recebeu no seu e-mail institucional. Ele vale por 48 horas e pode ser usado uma vez.</p>
+  <form method="post">
+    {% csrf_token %}
+    {{ form.as_div }}
+    <button>Salvar senha</button>
+  </form>
+  <a class="secundario" href="{% url 'entrar' %}">Voltar para entrar</a>
+</section>
+{% endblock %}

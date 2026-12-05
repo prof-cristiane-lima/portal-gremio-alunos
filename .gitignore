@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.py[cod]
+*.sqlite3*
+.chave-local
+.chave-piloto
+.env*
+static-publicados/
+dados-privados/
+*.csv
+*.zip
